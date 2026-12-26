@@ -1,0 +1,31 @@
+<h3 class="mb-3">Mis compras</h3>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>Artículo</th>
+      <th>Tienda</th>
+      <th>Fecha</th>
+      <th>Cantidad</th>
+      <th>Precio unitario</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (compra of compras(); track $index) {
+      <tr>
+        <td>{{ compra.descripcion }}</td>
+        <td>{{ compra.sucursal }}</td>
+        <td>{{ compra.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ compra.cantidad }}</td>
+        <td>{{ compra.precioUnitario | currency: 'MXN' }}</td>
+        <td>{{ compra.total | currency: 'MXN' }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6" class="text-center">No tienes compras registradas.</td>
+      </tr>
+    }
+  </tbody>
+</table>

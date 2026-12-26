@@ -1,0 +1,258 @@
+<form [formGroup]="form">
+  <div class="row">
+    <!-- Columna izquierda -->
+    <div class="col-md-4">
+      @if (form.value.tipoCaracter !== TipoCaracterEnum.usuario) {
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::Permisos_FechaInicio' | abpLocalization }} @if (esRequerido('fechaInicio')) {
+          <span class="text-danger">*</span>
+          }
+        </label>
+
+        <input type="date" class="form-control" formControlName="fechaInicio" />
+        @if (form.get('fechaInicio')?.invalid && form.get('fechaInicio')?.touched) {
+        <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::Permisos_FechaFin' | abpLocalization }}@if (esRequerido('fechaFin')) {
+          <span class="text-danger">*</span>
+          }
+        </label>
+
+        <input type="date" class="form-control" formControlName="fechaFin" />
+        @if (form.get('fechaFin')?.invalid && form.get('fechaFin')?.touched) {
+        <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+        }
+      </div>
+
+      }
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::DescripcionInstalacion' | abpLocalization }} </label>
+
+        <textarea rows="3" class="form-control" formControlName="descripcionInstalacion">
+        </textarea>
+      </div>
+    </div>
+
+    <!-- Columna centro -->
+    <div class="col-md-4">
+      <div class="mb-3">
+        <label class="form-label"> {{ '::TipoCaracter' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="tipoCaracter">
+          @for (item of tipoCaracterOptions; track item.value) {
+          <option [ngValue]="item.value">
+            {{ '::Enum:TipoCaracterEnum.' + item.value | abpLocalization }}
+          </option>
+          }
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::HoraCorte' | abpLocalization }} </label>
+
+        <input type="time" class="form-control" formControlName="horaCorte" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::ClaveInstalacion' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input class="form-control" readonly formControlName="claveInstalacion" />
+
+          <button class="btn btn-primary" type="button" (click)="abrirGeneradorClave()">
+            {{ '::Generar' | abpLocalization }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="col-md-4">
+      <div class="mb-3">
+        <label class="form-label"> {{ '::Complemento' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="complemento">
+          @for (item of tipoComplementoOptions; track item.value) {
+          <option [ngValue]="item.value">
+            {{ '::Enum:TipoComplementoEnum.' + item.value | abpLocalization }}
+          </option>
+          }
+        </select>
+      </div>
+
+      @if (form.value.tipoCaracter === TipoCaracterEnum.permisionario) {
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::ClavePermiso' | abpLocalization }} @if (esRequerido('clavePermisoId')) {
+          <span class="text-danger">*</span>
+          }</label
+        >
+
+        <select class="form-select" formControlName="clavePermisoId">
+          <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+          @for (item of clavesPermiso; track item.id) {
+          <option [ngValue]="item.id">{{ item.clave }} - {{ item.descripcion }}</option>
+          }
+        </select>
+        @if (form.get('clavePermisoId')?.invalid && form.get('clavePermisoId')?.touched) {
+
+        <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::NumeroPermiso' | abpLocalization }} @if (esRequerido('numPermiso')) {
+          <span class="text-danger">*</span>
+          }</label
+        >
+
+        <input class="form-control" formControlName="numPermiso" />
+        @if (form.get('numPermiso')?.invalid && form.get('numPermiso')?.touched) {
+
+        <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+        }
+      </div>
+
+      } @if ( form.value.tipoCaracter === TipoCaracterEnum.contratista || form.value.tipoCaracter
+      === TipoCaracterEnum.asignatario ) {
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::NumeroContrato' | abpLocalization }} @if (esRequerido('numContratoOAsignacion')) {
+          <span class="text-danger">*</span>
+          }</label
+        >
+
+        <input class="form-control" formControlName="numContratoOAsignacion" />
+        @if (form.get('numContratoOAsignacion')?.invalid &&
+        form.get('numContratoOAsignacion')?.touched) {
+
+        <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+        }
+      </div>
+
+      } @if (form.value.tipoCaracter === TipoCaracterEnum.usuario) {
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::InstalacionAlmacenGasNatural' | abpLocalization }} @if
+          (esRequerido('instalacionAlmacenGasNatural')) {
+          <span class="text-danger">*</span>
+          }</label
+        >
+
+        <textarea rows="4" class="form-control" formControlName="instalacionAlmacenGasNatural">
+        </textarea>
+        @if (form.get('instalacionAlmacenGasNatural')?.invalid &&
+        form.get('instalacionAlmacenGasNatural')?.touched) {
+
+        <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+        }
+      </div>
+
+      }
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::ClaveReporte' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="claveReporte">
+          @for (item of claveReporteOptions; track item.value) {
+          <option [ngValue]="item.value">
+            {{ '::Enum:ClaveReporteEnum.' + item.value | abpLocalization }}
+          </option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <h5>Infraestructura</h5>
+
+  <div class="row">
+    <div class="col-md-2">
+      <div class="form-check">
+        <input type="checkbox" class="form-check-input" formControlName="tanque" />
+        <label class="form-check-label"> {{ '::Tanque' | abpLocalization }} </label>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="form-check">
+        <input type="checkbox" class="form-check-input" formControlName="ducto" />
+        <label class="form-check-label"> {{ '::Ducto' | abpLocalization }} </label>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="form-check">
+        <input type="checkbox" class="form-check-input" formControlName="pozo" />
+        <label class="form-check-label"> {{ '::Pozo' | abpLocalization }} </label>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="form-check">
+        <input type="checkbox" class="form-check-input" formControlName="dispensario" />
+        <label class="form-check-label"> {{ '::Dispensario' | abpLocalization }} </label>
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <h5>{{ '::ConfiguracionReportes' | abpLocalization }}</h5>
+
+  <div formArrayName="configuraciones">
+    @for (configuracion of configuraciones.controls; track $index; let i = $index) {
+
+    <div class="card mb-3" [formGroupName]="i">
+      <div class="card-header">
+        <strong>
+          {{ configuracion.get('tipoReporte')?.value === tipoReporteEnum.Diario ? ('::Diario' |
+          abpLocalization) : ('::Mensual' | abpLocalization) }}
+        </strong>
+      </div>
+
+      <div class="card-body">
+        <div class="row">
+          @for (item of subComplementos; track item.value) {
+
+          <div class="col-md-3 mb-2">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                [checked]="isChecked(i, item.value)"
+                (change)="toggleSubComplemento(
+                    i,
+                    item.value,
+                    $any($event.target).checked
+                  )"
+              />
+
+              <label class="form-check-label"> {{ item.label | abpLocalization }} </label>
+            </div>
+          </div>
+
+          }
+        </div>
+      </div>
+    </div>
+
+    }
+  </div>
+</form>
+<app-generar-clave-instalacion [(visible)]="visibleGenerarClave" (selected)="claveGenerada($event)">
+</app-generar-clave-instalacion>

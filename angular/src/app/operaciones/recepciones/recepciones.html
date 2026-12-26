@@ -1,0 +1,132 @@
+<abp-card>
+  <abp-card-header>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="mb-0">{{ '::Recepciones' | abpLocalization }}</h5>
+      </div>
+
+      <div class="col-md-6 text-end">
+        <button
+          *abpPermission="'VoluPoint.Operaciones.Recepciones.Create'"
+          class="btn btn-primary"
+          (click)="nuevo()"
+        >
+          <i class="fa fa-plus me-1"></i>
+          {{ '::NewRecepcion' | abpLocalization }}
+        </button>
+      </div>
+    </div>
+  </abp-card-header>
+
+  <abp-card-body>
+    <ngx-datatable
+      [rows]="recepciones.items"
+      [count]="recepciones.totalCount"
+      [list]="list"
+      default
+    >
+      <!-- Acciones -->
+      <ngx-datatable-column [name]="'::Actions' | abpLocalization" [width]="150" [sortable]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>
+              {{ '::Actions' | abpLocalization }}
+            </button>
+
+            <div ngbDropdownMenu>
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.Operaciones.Recepciones.Edit'"
+                (click)="editar(row.id)"
+              >
+                {{ '::Edit' | abpLocalization }}
+              </button>
+
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.Operaciones.Recepciones.Delete'"
+                (click)="eliminar(row.id)"
+              >
+                {{ '::Delete' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <!-- Número de Registro -->
+      <ngx-datatable-column prop="numeroRegistro" [name]="'::NumeroRegistro' | abpLocalization">
+      </ngx-datatable-column>
+
+      <!-- Infraestructura -->
+      <ngx-datatable-column
+        prop="nombreInfraestructura"
+        [name]="'::Infraestructura' | abpLocalization"
+      >
+      </ngx-datatable-column>
+
+      <!-- Fecha y Hora Inicio -->
+      <ngx-datatable-column prop="fechaHoraInicio" [name]="'::FechaHoraInicio' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.fechaHoraInicio | date:'dd/MM/yyyy HH:mm:ss' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <!-- Fecha y Hora Fin -->
+      <ngx-datatable-column prop="fechaHoraFin" [name]="'::FechaHoraFin' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.fechaHoraFin | date:'dd/MM/yyyy HH:mm:ss' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <!-- Volumen -->
+      <ngx-datatable-column [name]="'::VolumenRecepcion' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.volumenRecepcion | number:'1.3-3' }}{{ row.unidadMedida ? ' ' + row.unidadMedida :
+          '' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <!-- Temperatura -->
+      <ngx-datatable-column
+        prop="temperaturaReferenciaTexto"
+        [name]="'::Temperatura' | abpLocalization"
+      >
+      </ngx-datatable-column>
+
+      <!-- Presión -->
+      <ngx-datatable-column prop="presionReferencia" [name]="'::Presion' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.presionReferenciaTexto }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <!-- Cliente / Proveedor -->
+      <ngx-datatable-column prop="clienteProveedor" [name]="'::ClienteProveedor' | abpLocalization">
+      </ngx-datatable-column>
+
+      <!-- BOL Number -->
+      <ngx-datatable-column prop="bolNumber" [name]="'::BOLNumber' | abpLocalization">
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </abp-card-body>
+</abp-card>
+
+<abp-modal [(visible)]="isModalOpen" [busy]="false" [options]="modalOptions">
+  <ng-template #abpHeader></ng-template>
+
+  <ng-template #abpBody>
+    <app-create-edit-recepcion [recepcion]="selectedRecepcion" #editor> </app-create-edit-recepcion>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" (click)="guardar(editor)">
+      {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

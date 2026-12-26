@@ -1,0 +1,103 @@
+<abp-card>
+  <abp-card-header>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="mb-0">{{ '::Ductos' | abpLocalization }}</h5>
+      </div>
+
+      <div class="col-md-6 text-end">
+        <button
+          *abpPermission="'VoluPoint.ConfiguracionUnidadNegocio.Ductos.Create'"
+          class="btn btn-primary"
+          (click)="nuevo()"
+        >
+          <i class="fa fa-plus me-1"></i>
+          {{ '::NewDucto' | abpLocalization }}
+        </button>
+      </div>
+    </div>
+  </abp-card-header>
+
+  <abp-card-body>
+    <ngx-datatable [rows]="ductos.items" [count]="ductos.totalCount" [list]="list" default>
+      <ngx-datatable-column [name]="'::Actions' | abpLocalization" [width]="150" [sortable]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>
+              {{ '::Actions' | abpLocalization }}
+            </button>
+
+            <div ngbDropdownMenu>
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.ConfiguracionUnidadNegocio.Ductos.Edit'"
+                (click)="editar(row.id)"
+              >
+                {{ '::Edit' | abpLocalization }}
+              </button>
+
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.ConfiguracionUnidadNegocio.Ductos.Delete'"
+                (click)="eliminar(row.id)"
+              >
+                {{ '::Delete' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="nombreInterno" [name]="'::NombreInterno' | abpLocalization">
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        prop="claveIdentificacion"
+        [name]="'::ClaveIdentificacion' | abpLocalization"
+      >
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="diametroDucto" [name]="'::DiametroDucto' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.diametroDucto }} {{ '::PulgadasAbreviado' | abpLocalization }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="producto" [name]="'::Producto' | abpLocalization">
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="tipoDucto" [name]="'::TipoDucto' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ '::Enum:TipoDuctoEnum.' + row.tipoDucto | abpLocalization }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="activo" [name]="'::Estado' | abpLocalization" [width]="120">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <span class="badge" [class.bg-success]="row.activo" [class.bg-danger]="!row.activo">
+            {{ row.activo ? ('::Active' | abpLocalization) : ('::Inactive' | abpLocalization) }}
+          </span>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </abp-card-body>
+</abp-card>
+
+<abp-modal [(visible)]="isModalOpen" [busy]="false" [options]="modalOptions">
+  <ng-template #abpHeader></ng-template>
+
+  <ng-template #abpBody>
+    <app-create-edit-ducto [ducto]="selectedDucto" #editor> </app-create-edit-ducto>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" (click)="guardar(editor)">
+      {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

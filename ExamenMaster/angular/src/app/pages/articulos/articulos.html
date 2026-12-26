@@ -1,0 +1,146 @@
+<div class="d-flex justify-content-between mb-3">
+  <h3>Artículos</h3>
+
+  <button class="btn btn-primary" (click)="nuevo()">Nuevo artículo</button>
+</div>
+
+@if (mostrarFormulario()) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>{{ articulo.id === 0 ? 'Nuevo artículo' : 'Editar artículo' }}</h5>
+
+      <form (ngSubmit)="guardar()" ngNativeValidate>
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Código</label>
+            <input class="form-control" name="codigo" [(ngModel)]="articulo.codigo" required />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Descripción</label>
+            <input
+              class="form-control"
+              name="descripcion"
+              [(ngModel)]="articulo.descripcion"
+              required
+            />
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Precio</label>
+            <input
+              type="number"
+              class="form-control"
+              name="precio"
+              [(ngModel)]="articulo.precio"
+              min="0.01"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">URL de imagen</label>
+            <input class="form-control" name="imagen" [(ngModel)]="articulo.imagen" />
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="d-flex justify-content-between mb-3">
+          <h5>Tiendas y existencias</h5>
+
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="agregarTienda()">
+            Agregar tienda
+          </button>
+        </div>
+
+        @for (item of articulo.tiendas; track $index) {
+          <div class="row mb-3 align-items-end">
+            <div class="col-md-7">
+              <label class="form-label">Tienda</label>
+
+              <select class="form-select" [name]="'tienda' + $index" [(ngModel)]="item.tiendaId">
+                <option [ngValue]="0">Selecciona una tienda</option>
+
+                @for (tienda of tiendas(); track tienda.id) {
+                  <option [ngValue]="tienda.id">
+                    {{ tienda.sucursal }}
+                  </option>
+                }
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Stock</label>
+
+              <input
+                type="number"
+                class="form-control"
+                [name]="'stock' + $index"
+                [(ngModel)]="item.stock"
+                min="0"
+                step="1"
+                required
+              />
+            </div>
+
+            <div class="col-md-2">
+              <button type="button" class="btn btn-danger" (click)="quitarTienda($index)">
+                Quitar
+              </button>
+            </div>
+          </div>
+        }
+
+        <button type="button" class="btn btn-secondary me-2" (click)="mostrarFormulario.set(false)">
+          Cancelar
+        </button>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Código</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Tiendas</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (articulo of articulos(); track articulo.id) {
+        <tr>
+          <td>{{ articulo.codigo }}</td>
+          <td>{{ articulo.descripcion }}</td>
+          <td>{{ articulo.precio | currency: 'MXN' }}</td>
+          <td>{{ articulo.stock }}</td>
+
+          <td>
+            @for (tienda of articulo.tiendas; track tienda.tiendaId) {
+              <div>{{ tienda.sucursal }} ({{ tienda.stock }})</div>
+            }
+          </td>
+
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="editar(articulo)">Editar</button>
+
+            <button class="btn btn-danger btn-sm" (click)="eliminar(articulo.id)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="text-center">No hay artículos registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,132 @@
+<form [formGroup]="form">
+  <div class="container-fluid">
+    <div class="row g-3">
+      <!-- Infraestructura -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::Infraestructura' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="infraestructuraId">
+          <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+          @for (infra of infraestructuras; track infra.id) {
+          <option [ngValue]="infra.id">{{ infra.nombreInterno }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Tipo Registro -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::TipoRegistro' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="tipoRegistro">
+          @for (item of tipoRegistroOptions; track item.value) {
+          <option [ngValue]="item.value">
+            {{ '::Enum:TipoRegistroEntregaEnum.' + item.value | abpLocalization }}
+          </option>
+          }
+        </select>
+      </div>
+
+      <!-- Fecha Inicio -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::FechaHoraInicio' | abpLocalization }} </label>
+
+        <input type="datetime-local" class="form-control" formControlName="fechaHoraInicio" />
+      </div>
+
+      <!-- Fecha Fin -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::FechaHoraFin' | abpLocalization }} </label>
+
+        <input type="datetime-local" class="form-control" formControlName="fechaHoraFin" />
+      </div>
+
+      <!-- Temperatura -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::Temperatura' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" [value]="temperaturaMostrar" readonly />
+
+          <span class="input-group-text"> °C </span>
+        </div>
+      </div>
+
+      <!-- Presión -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::Presion' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="presionReferencia" readonly />
+
+          <span class="input-group-text"> kPa </span>
+        </div>
+      </div>
+
+      <!-- Volumen Entregado -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::VolumenEntregado' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="volumenEntregado" />
+
+          <span class="input-group-text"> {{ unidadMedida }} </span>
+        </div>
+      </div>
+
+      <!-- Cliente -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::ClienteProveedor' | abpLocalization }} </label>
+
+        <input type="text" class="form-control" formControlName="clienteProveedor" />
+      </div>
+
+      <!-- BOL -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::BOLNumber' | abpLocalization }} </label>
+
+        <input type="text" class="form-control" formControlName="bOLNumber" />
+      </div>
+
+      <!-- Solo Tanques -->
+      @if (esTanque) {
+
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::VolumenInicial' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="volumenInicial" />
+
+          <span class="input-group-text"> {{ unidadMedida }} </span>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::VolumenFinal' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="volumenFinal" />
+
+          <span class="input-group-text"> {{ unidadMedida }} </span>
+        </div>
+      </div>
+
+      }
+
+      <!-- Solo Ductos -->
+      @if (esDucto) {
+
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::VolumenPuntoSalida' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="volumenPuntoSalida" />
+
+          <span class="input-group-text"> {{ unidadMedida }} </span>
+        </div>
+      </div>
+
+      }
+    </div>
+  </div>
+</form>

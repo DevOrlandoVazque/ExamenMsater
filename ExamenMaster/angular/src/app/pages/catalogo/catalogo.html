@@ -1,0 +1,48 @@
+<h3 class="mb-4">Catálogo de artículos</h3>
+
+<div class="row">
+  @for (articulo of articulos(); track articulo.id) {
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        @if (articulo.imagen) {
+          <img
+            [src]="articulo.imagen"
+            [alt]="articulo.descripcion"
+            class="card-img-top object-fit-contain"
+            height="180"
+          />
+        }
+
+        <div class="card-body">
+          <small class="text-muted">{{ articulo.codigo }}</small>
+
+          <h5>{{ articulo.descripcion }}</h5>
+
+          <h4>{{ articulo.precio | currency: 'MXN' }}</h4>
+
+          <hr />
+
+          @for (tienda of articulo.tiendas; track tienda.tiendaId) {
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div>
+                {{ tienda.sucursal }}
+
+                <div class="text-muted">Existencias: {{ tienda.stock }}</div>
+              </div>
+
+              <button
+                class="btn btn-primary btn-sm"
+                [disabled]="tienda.stock === 0"
+                (click)="carrito.agregar(articulo, tienda)"
+              >
+                Agregar
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <p>No hay artículos disponibles.</p>
+  }
+</div>

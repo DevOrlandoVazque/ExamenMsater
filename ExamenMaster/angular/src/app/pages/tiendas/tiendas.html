@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-between mb-3">
+  <h3>Tiendas</h3>
+
+  <button class="btn btn-primary" (click)="nuevo()">Nueva tienda</button>
+</div>
+
+@if (mostrarFormulario()) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>{{ tienda.id === 0 ? 'Nueva tienda' : 'Editar tienda' }}</h5>
+
+      <form (ngSubmit)="guardar()" ngNativeValidate>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Sucursal</label>
+
+            <input
+              class="form-control"
+              name="sucursal"
+              [(ngModel)]="tienda.sucursal"
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Dirección</label>
+
+            <input
+              class="form-control"
+              name="direccion"
+              [(ngModel)]="tienda.direccion"
+              maxlength="300"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary me-2" (click)="mostrarFormulario.set(false)">
+          Cancelar
+        </button>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </form>
+    </div>
+  </div>
+}
+
+<table class="table table-bordered table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Sucursal</th>
+      <th>Dirección</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (tienda of tiendas(); track tienda.id) {
+      <tr>
+        <td>{{ tienda.id }}</td>
+        <td>{{ tienda.sucursal }}</td>
+        <td>{{ tienda.direccion }}</td>
+
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(tienda)">Editar</button>
+
+          <button class="btn btn-danger btn-sm" (click)="eliminar(tienda.id)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4" class="text-center">No hay tiendas registradas.</td>
+      </tr>
+    }
+  </tbody>
+</table>

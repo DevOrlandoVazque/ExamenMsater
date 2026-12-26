@@ -1,0 +1,47 @@
+<form [formGroup]="form">
+  <div class="container-fluid">
+    <div class="row g-3">
+      <!-- Tanque -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::Tanque' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="infraestructuraId">
+          <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+          @for (tanque of tanques; track tanque.id) {
+          <option [ngValue]="tanque.id">{{ tanque.displayName }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Fecha Medición -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::FechaHoraMedicion' | abpLocalization }} </label>
+
+        <input type="datetime-local" class="form-control" formControlName="fechaHoraMedicion" />
+      </div>
+
+      <!-- Fecha Medición Anterior -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::FechaHoraMedicionAnterior' | abpLocalization }} </label>
+
+        <input
+          type="datetime-local"
+          class="form-control"
+          formControlName="fechaHoraMedicionAnterior"
+        />
+      </div>
+
+      <!-- Volumen -->
+      <div class="col-md-6">
+        <label class="form-label"> {{ '::VolumenExistencias' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="volumenExistencias" />
+
+          <span class="input-group-text"> {{ unidadMedida }} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,137 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row">
+      <div class="col-md-6">
+        <h5 class="card-title">{{ '::GasLP' | abpLocalization }}</h5>
+      </div>
+
+      <div class="col-md-6 text-end">
+        <button
+          class="btn btn-primary"
+          *abpPermission="'VoluPoint.Operaciones.CalidadProducto.GasLP.Create'"
+          (click)="create()"
+        >
+          <i class="fa fa-plus me-1"></i>
+
+          {{ '::NewCalidadGasLP' | abpLocalization }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <ngx-datatable [rows]="gasLps.items" [count]="gasLps.totalCount" [list]="list" default>
+      <ngx-datatable-column
+        [name]="'::Actions' | abpLocalization"
+        [sortable]="false"
+        [maxWidth]="150"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>
+
+              {{ '::Actions' | abpLocalization }}
+            </button>
+
+            <div ngbDropdownMenu>
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.Operaciones.CalidadProducto.GasLP.Edit'"
+                (click)="edit(row.id)"
+              >
+                {{ '::Edit' | abpLocalization }}
+              </button>
+
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.Operaciones.CalidadProducto.GasLP.Delete'"
+                (click)="delete(row.id)"
+              >
+                {{ '::Delete' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Infraestructura' | abpLocalization" prop="infraestructura">
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::FechaAnalisis' | abpLocalization" prop="fechaAnalisis">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.fechaAnalisis | date:'dd/MM/yyyy' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Propano' | abpLocalization" prop="propano">
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Butano' | abpLocalization" prop="butano">
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</div>
+
+<abp-modal [(visible)]="isModalOpen">
+  <ng-template #abpHeader>
+    <h3>{{ (selected.id ? '::EditCalidadGasLP' : '::NewCalidadGasLP') | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="mb-3">
+        <label class="form-label"> {{ '::Infraestructura' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="infraestructuraId">
+          <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+          @for (item of infraestructuras; track item.id) {
+
+          <option [ngValue]="item.id">{{ item.nombreInterno }}</option>
+
+          }
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::FechaAnalisis' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input
+            class="form-control"
+            ngbDatepicker
+            #d="ngbDatepicker"
+            formControlName="fechaAnalisis"
+          />
+
+          <button class="btn btn-outline-secondary" type="button" (click)="d.toggle()">
+            <i class="fa fa-calendar"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::Propano' | abpLocalization }} </label>
+
+        <input type="number" class="form-control" formControlName="propano" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::Butano' | abpLocalization }} </label>
+
+        <input type="number" class="form-control" formControlName="butano" />
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button class="btn btn-secondary" abpClose>{{ '::Close' | abpLocalization }}</button>
+
+    <button class="btn btn-primary" [disabled]="form.invalid" (click)="save()">
+      <i class="fa fa-check me-1"></i>
+
+      {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

@@ -1,0 +1,70 @@
+<form [formGroup]="form">
+  <div class="row">
+    <!-- Columna izquierda -->
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label class="form-label"> {{ '::Producto' | abpLocalization }} </label>
+
+        <select class="form-select" formControlName="productoId">
+          <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+          @for (item of productos; track item.id) {
+          <option [ngValue]="item.id">{{ item.displayName }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::NombreInterno' | abpLocalization }} </label>
+
+        <input class="form-control" formControlName="nombreInterno" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::Descripcion' | abpLocalization }} </label>
+
+        <textarea rows="4" class="form-control" formControlName="descripcion"> </textarea>
+      </div>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label class="form-label"> {{ '::ClaveIdentificacion' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input class="form-control" readonly formControlName="claveIdentificacion" />
+
+          <button class="btn btn-primary" type="button" (click)="abrirGeneradorClave()">
+            {{ '::Generar' | abpLocalization }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::DiametroDucto' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="diametroDucto" />
+
+          <span class="input-group-text"> {{ '::Pulgadas' | abpLocalization }} </span>
+        </div>
+      </div>
+
+      @if (esGasNatural) {
+      <div class="mb-3">
+        <label class="form-label"> {{ '::CapacidadGasTalon' | abpLocalization }} </label>
+
+        <div class="input-group">
+          <input type="number" class="form-control" formControlName="capacidadGasTalon" />
+
+          <span class="input-group-text">{{ productoSeleccionado?.displayNameUnidadMedida }}</span>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</form>
+
+<app-generar-clave-instalacion [(visible)]="visibleGenerarClave" (selected)="claveGenerada($event)">
+</app-generar-clave-instalacion>

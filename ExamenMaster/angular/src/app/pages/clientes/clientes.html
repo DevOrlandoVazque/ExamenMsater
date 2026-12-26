@@ -1,0 +1,149 @@
+<div class="d-flex justify-content-between mb-3">
+  <h3>Clientes</h3>
+
+  <button class="btn btn-primary" (click)="nuevo()">Nuevo cliente</button>
+</div>
+
+@if (mostrarFormulario()) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5>{{ cliente.id === 0 ? 'Nuevo cliente' : 'Editar cliente' }}</h5>
+
+      <form (ngSubmit)="guardar()" ngNativeValidate>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" name="nombre" [(ngModel)]="cliente.nombre" required />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Apellidos</label>
+            <input class="form-control" name="apellidos" [(ngModel)]="cliente.apellidos" required />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Dirección</label>
+            <input class="form-control" name="direccion" [(ngModel)]="cliente.direccion" required />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input
+              type="email"
+              class="form-control"
+              name="correoElectronico"
+              [(ngModel)]="cliente.correoElectronico"
+              required
+            />
+          </div>
+
+          @if (cliente.id === 0) {
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Contraseña</label>
+              <input
+                type="password"
+                class="form-control"
+                name="password"
+                [(ngModel)]="cliente.password"
+                minlength="8"
+                required
+              />
+            </div>
+          }
+        </div>
+
+        <button type="button" class="btn btn-secondary me-2" (click)="mostrarFormulario.set(false)">
+          Cancelar
+        </button>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Dirección</th>
+        <th>Correo electrónico</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (cliente of clientes(); track cliente.id) {
+        <tr>
+          <td>{{ cliente.nombre }}</td>
+          <td>{{ cliente.apellidos }}</td>
+          <td>{{ cliente.direccion }}</td>
+          <td>{{ cliente.correoElectronico }}</td>
+
+          <td>
+            <button class="btn btn-info btn-sm me-2" (click)="verCompras(cliente.id)">
+              Compras
+            </button>
+
+            <button class="btn btn-warning btn-sm me-2" (click)="editar(cliente)">Editar</button>
+
+            <button class="btn btn-danger btn-sm" (click)="eliminar(cliente.id)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="text-center">No hay clientes registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (clienteSeleccionado(); as seleccionado) {
+  <div class="card mt-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between mb-3">
+        <h5>
+          Compras de {{ seleccionado.nombre }}
+          {{ seleccionado.apellidos }}
+        </h5>
+
+        <button class="btn btn-secondary btn-sm" (click)="clienteSeleccionado.set(null)">
+          Cerrar
+        </button>
+      </div>
+
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>Artículo</th>
+            <th>Tienda</th>
+            <th>Fecha</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (compra of seleccionado.articulos; track $index) {
+            <tr>
+              <td>{{ compra.descripcion }}</td>
+              <td>{{ compra.sucursal }}</td>
+              <td>{{ compra.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ compra.cantidad }}</td>
+              <td>{{ compra.precioUnitario | currency: 'MXN' }}</td>
+              <td>{{ compra.total | currency: 'MXN' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center">No tiene compras registradas.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

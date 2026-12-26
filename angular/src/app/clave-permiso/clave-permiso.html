@@ -1,0 +1,154 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row">
+      <div class="col col-md-6">
+        <h5 class="card-title">{{ '::Menu:ClavePermiso' | abpLocalization }}</h5>
+      </div>
+
+      <div class="text-end col col-md-6">
+        <div class="text-lg-end pt-2">
+          <button
+            *abpPermission="'VoluPoint.CatalogosAutoridad.ClavePermiso.Create'"
+            class="btn btn-primary"
+            type="button"
+            (click)="createClavePermiso()"
+          >
+            <i class="fa fa-plus me-1"></i>
+            <span>{{ '::NewClavePermiso' | abpLocalization }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <ngx-datatable
+      [rows]="clavePermiso.items"
+      [count]="clavePermiso.totalCount"
+      [columnMode]="'flex'"
+      [list]="list"
+      default
+    >
+      <ngx-datatable-column
+        [name]="'::Actions' | abpLocalization"
+        [sortable]="false"
+        [flexGrow]="1"
+        [maxWidth]="180"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>
+              {{ '::Actions' | abpLocalization }}
+            </button>
+
+            <div ngbDropdownMenu>
+              <button
+                *abpPermission="'VoluPoint.CatalogosAutoridad.ClavePermiso.Edit'"
+                ngbDropdownItem
+                (click)="editClavePermiso(row.id)"
+              >
+                {{ '::Edit' | abpLocalization }}
+              </button>
+
+              <button
+                *abpPermission="'VoluPoint.CatalogosAutoridad.ClavePermiso.Delete'"
+                ngbDropdownItem
+                (click)="delete(row.id)"
+              >
+                {{ '::Delete' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Clave' | abpLocalization" prop="clave" [flexGrow]="1">
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        [name]="'::Descripcion' | abpLocalization"
+        prop="descripcion"
+        [flexGrow]="3"
+      >
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        [name]="'::Nomenclatura' | abpLocalization"
+        prop="nomenclatura"
+        [flexGrow]="2"
+      >
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        [name]="'::Restriccion' | abpLocalization"
+        prop="restriccion"
+        [flexGrow]="3"
+      >
+      </ngx-datatable-column>
+      <ngx-datatable-column
+        [name]="'::TipoComplemento' | abpLocalization"
+        prop="tipoComplemento"
+        [flexGrow]="2"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ '::Enum:TipoComplementoEnum.' + row.tipoComplemento | abpLocalization }}
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</div>
+
+<abp-modal [(visible)]="isModalOpen">
+  <ng-template #abpHeader>
+    <h3>{{ (selectedClavePermiso.id ? '::Edit' : '::NewClavePermiso') | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="mt-2">
+        <label>{{ '::Clave' | abpLocalization }}</label><span> *</span>
+        <input class="form-control" formControlName="clave" autofocus />
+      </div>
+
+      <div class="mt-2">
+        <label>{{ '::Descripcion' | abpLocalization }}</label><span> *</span>
+        <input class="form-control" formControlName="descripcion" />
+      </div>
+
+      <div class="mt-2">
+        <label>{{ '::Nomenclatura' | abpLocalization }}</label>
+        <input class="form-control" formControlName="nomenclatura" />
+      </div>
+
+      <div class="mt-2">
+        <label>{{ '::Restriccion' | abpLocalization }}</label>
+        <input class="form-control" formControlName="restriccion" />
+      </div>
+
+      <div class="mt-2">
+        <label>{{ '::TipoComplemento' | abpLocalization }}</label>
+        <span> *</span>
+
+        <select class="form-select" formControlName="tipoComplemento">
+          @for (item of tipoComplementoOptions; track item.value) {
+          <option [ngValue]="item.value">
+            {{ '::Enum:TipoComplementoEnum.' + item.value | abpLocalization }}
+          </option>
+          }
+        </select>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Close' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" (click)="save()" [disabled]="form.invalid">
+      <i class="fa fa-check me-1"></i>
+      {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

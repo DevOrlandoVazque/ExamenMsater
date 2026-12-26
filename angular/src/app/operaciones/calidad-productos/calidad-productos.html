@@ -1,0 +1,27 @@
+<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav nav-tabs mt-4">
+  <li [ngbNavItem]="1" *abpPermission="'VoluPoint.Operaciones.CalidadProducto.GasNatural'">
+    <button ngbNavLink>{{ '::GasNatural' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-gas-natural></app-gas-natural>
+    </ng-template>
+  </li>
+
+  <li [ngbNavItem]="2" *abpPermission="'VoluPoint.Operaciones.CalidadProducto.GasLP'">
+    <button ngbNavLink>{{ '::GasLP' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-gas-lp></app-gas-lp>
+    </ng-template>
+  </li>
+
+  <li [ngbNavItem]="3" *abpPermission="'VoluPoint.Operaciones.CalidadProducto.Petroleo'">
+    <button ngbNavLink>{{ '::Petroleo' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-petroleo></app-petroleo>
+    </ng-template>
+  </li>
+</ul>
+
+<div [ngbNavOutlet]="nav" class="border border-top-0 p-3"></div>

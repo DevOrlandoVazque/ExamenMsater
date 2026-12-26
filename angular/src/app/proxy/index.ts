@@ -1,0 +1,12 @@
+import * as Auditorias from './auditorias';
+import * as Authors from './authors';
+import * as Books from './books';
+import * as CalidadesProducto from './calidades-producto';
+import * as CatalogosAutoridad from './catalogos-autoridad';
+import * as Common from './common';
+import * as Commons from './commons';
+import * as Infraestructuras from './infraestructuras';
+import * as Operaciones from './operaciones';
+import * as Shared from './shared';
+import * as UnidadesNegocio from './unidades-negocio';
+export { Auditorias, Authors, Books, CalidadesProducto, CatalogosAutoridad, Common, Commons, Infraestructuras, Operaciones, Shared, UnidadesNegocio };

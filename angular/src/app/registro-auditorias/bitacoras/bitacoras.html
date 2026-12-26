@@ -1,0 +1,163 @@
+<abp-card>
+  <abp-card-header>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="mb-0">{{ '::Bitacoras' | abpLocalization }}</h5>
+      </div>
+
+      <div class="col-md-6 text-end">
+        <button
+          *abpPermission="'VoluPoint.RegistroAuditoria.Bitacoras.Create'"
+          class="btn btn-primary"
+          (click)="create()"
+        >
+          <i class="fa fa-plus me-1"></i>
+
+          {{ '::NewBitacora' | abpLocalization }}
+        </button>
+      </div>
+    </div>
+  </abp-card-header>
+
+  <abp-card-body>
+    <ngx-datatable [rows]="bitacoras.items" [count]="bitacoras.totalCount" [list]="list" default>
+      <ngx-datatable-column [name]="'::Actions' | abpLocalization" [width]="150" [sortable]="false">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>
+
+              {{ '::Actions' | abpLocalization }}
+            </button>
+
+            <div ngbDropdownMenu>
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.RegistroAuditoria.Bitacoras.Edit'"
+                (click)="edit(row.id)"
+              >
+                {{ '::Edit' | abpLocalization }}
+              </button>
+
+              <button
+                ngbDropdownItem
+                *abpPermission="'VoluPoint.RegistroAuditoria.Bitacoras.Delete'"
+                (click)="delete(row.id)"
+              >
+                {{ '::Delete' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="fechaYHoraEvento" [name]="'::FechaYHoraEvento' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.fechaYHoraEvento | date:'dd/MM/yyyy HH:mm:ss' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        prop="usuarioResponsable"
+        [name]="'::UsuarioResponsable' | abpLocalization"
+      >
+      </ngx-datatable-column>
+
+      <ngx-datatable-column prop="tipoEvento" [name]="'::TipoEvento' | abpLocalization">
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ '::Enum:TipoEventoBitacora.' + row.tipoEvento | abpLocalization }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        prop="descripcionEvento"
+        [name]="'::DescripcionEvento' | abpLocalization"
+      >
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        prop="identificacionComponenteAlarma"
+        [name]="'::IdentificacionComponenteAlarma' | abpLocalization"
+      >
+        <ng-template ngx-datatable-cell-template let-row="row">
+          {{ row.identificacionComponenteAlarma || '-' }}
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </abp-card-body>
+</abp-card>
+
+<abp-modal [(visible)]="isModalOpen">
+  <ng-template #abpHeader>
+    <h4>{{ (selectedBitacora.id ? '::EditBitacora' : '::NewBitacora') | abpLocalization }}</h4>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label"> {{ '::FechaYHoraEvento' | abpLocalization }} </label>
+
+            <input type="datetime-local" class="form-control" formControlName="fechaYHoraEvento" />
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label"> {{ '::TipoEvento' | abpLocalization }} </label>
+
+            <select class="form-select" formControlName="tipoEvento">
+              <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+              @for (tipo of tipoEventos; track tipo.value) {
+
+              <option [ngValue]="tipo.value">
+                {{ '::Enum:TipoEventoBitacora.' + tipo.value | abpLocalization }}
+              </option>
+
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"> {{ '::DescripcionEvento' | abpLocalization }} </label>
+
+        <textarea rows="4" class="form-control" formControlName="descripcionEvento"> </textarea>
+      </div>
+
+      @if(form.get('tipoEvento')?.value >= 7){
+
+      <div class="mb-3">
+        <label class="form-label">
+          {{ '::IdentificacionComponenteAlarma' | abpLocalization }}
+        </label>
+
+        <input type="text" class="form-control" formControlName="identificacionComponenteAlarma" />
+
+        @if(form.get('identificacionComponenteAlarma')?.invalid &&
+        form.get('identificacionComponenteAlarma')?.touched){
+
+        <div class="text-danger mt-1">{{ '::RequiredField' | abpLocalization }}</div>
+
+        }
+      </div>
+
+      }
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button class="btn btn-secondary" type="button" abpClose>
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" [disabled]="form.invalid" (click)="save()">
+      <i class="fa fa-check me-1"></i>
+
+      {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

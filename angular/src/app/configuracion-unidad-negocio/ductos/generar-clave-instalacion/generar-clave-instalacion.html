@@ -1,0 +1,39 @@
+<abp-modal [(visible)]="visible" [busy]="false" [options]="modalOptions">
+  <ng-template #abpHeader>
+    <h3>{{ '::GenerarClaveDucto' | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label"> {{ '::TipoDucto' | abpLocalization }} </label>
+
+          <select class="form-select" formControlName="tipoDucto">
+            @for (item of tipoDuctoOptions; track item.value) {
+            <option [ngValue]="item.value">
+              {{ '::Enum:TipoDuctoEnum.' + item.value | abpLocalization }}
+            </option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label"> {{ '::NumeroDucto' | abpLocalization }} </label>
+
+          <input class="form-control" maxlength="4" formControlName="numeroDucto" />
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button class="btn btn-secondary" type="button" (click)="cancelar()">
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" type="button" (click)="generar()">
+      {{ '::Generar' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

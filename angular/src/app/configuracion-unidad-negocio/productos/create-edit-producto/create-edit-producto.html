@@ -1,0 +1,164 @@
+<form [formGroup]="form">
+  <div class="row">
+    <!-- Clave Producto -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label">
+        {{ '::ClaveProducto' | abpLocalization }}
+        <span class="text-danger">*</span>
+      </label>
+
+      <select
+        class="form-select"
+        formControlName="claveProductoId"
+        (change)="onClaveProductoChange()"
+      >
+        <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+        @for (item of clavesProducto; track item.id) {
+        <option [ngValue]="item.id">{{ item.displayName }}</option>
+        }
+      </select>
+
+      @if (form.get('claveProductoId')?.invalid && form.get('claveProductoId')?.touched) {
+      <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+      }
+    </div>
+
+    <!-- SubProducto -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label">
+        {{ '::SubProducto' | abpLocalization }}
+        <span class="text-danger">*</span>
+      </label>
+
+      <select
+        class="form-select"
+        formControlName="subClaveProductoId"
+        (change)="onSubProductoChange()"
+      >
+        <option [ngValue]="null">{{ '::Select' | abpLocalization }}</option>
+
+        @for (item of subProductos; track item.id) {
+        <option [ngValue]="item.id">{{ item.displayName }}</option>
+        }
+      </select>
+
+      @if (form.get('subClaveProductoId')?.invalid && form.get('subClaveProductoId')?.touched) {
+      <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+      }
+    </div>
+
+    <!-- Unidad -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label"> {{ '::UnidadMedida' | abpLocalization }} </label>
+
+      <input class="form-control" [value]="unidadMedida" readonly />
+    </div>
+
+    <!-- Clave Interna -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label">
+        {{ '::ClaveInterna' | abpLocalization }}
+        <span class="text-danger">*</span>
+      </label>
+
+      <input type="text" class="form-control" maxlength="50" formControlName="claveInterna" />
+
+      @if (form.get('claveInterna')?.invalid && form.get('claveInterna')?.touched) {
+      <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+      }
+    </div>
+
+    <!-- Nombre Interno -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label">
+        {{ '::NombreInterno' | abpLocalization }}
+        <span class="text-danger">*</span>
+      </label>
+
+      <input type="text" class="form-control" maxlength="200" formControlName="nombreInterno" />
+
+      @if (form.get('nombreInterno')?.invalid && form.get('nombreInterno')?.touched) {
+      <small class="text-danger"> {{ '::FieldIsRequired' | abpLocalization }} </small>
+      }
+    </div>
+
+    <!-- Marca Comercial -->
+    @if (mostrarMarcaComercial) {
+    <div class="col-md-6 mb-3">
+      <label class="form-label"> {{ '::MarcaComercial' | abpLocalization }} </label>
+
+      <input type="text" class="form-control" maxlength="200" formControlName="marcaComercial" />
+    </div>
+    }
+
+    <!-- Marcaje -->
+    @if (mostrarMarcaje) {
+    <div class="col-md-6 mb-3">
+      <label class="form-label"> {{ '::Marcaje' | abpLocalization }} </label>
+
+      <input type="text" class="form-control" maxlength="40" formControlName="marcaje" />
+    </div>
+    }
+
+    <!-- Concentración -->
+    @if (mostrarConcentracionSustanciaMarcaje && form.get('marcaje')?.value) {
+    <div class="col-md-6 mb-3">
+      <label class="form-label"> {{ '::ConcentracionSustanciaMarcaje' | abpLocalization }} </label>
+
+      <input
+        type="text"
+        class="form-control"
+        maxlength="40"
+        formControlName="concentracionSustanciaMarcaje"
+      />
+    </div>
+    }
+
+    <!-- Contiene combustible no fósil -->
+    @if (mostrarContieneCombustibleNoFosil) {
+    <div class="col-md-6 mb-3">
+      <label class="form-label"> {{ '::ContieneCombustibleNoFosil' | abpLocalization }} </label>
+
+      <select class="form-select" formControlName="contieneCombustibleNoFosil">
+        <option [ngValue]="true">{{ '::Yes' | abpLocalization }}</option>
+
+        <option [ngValue]="false">{{ '::No' | abpLocalization }}</option>
+      </select>
+    </div>
+
+    <!-- Porcentaje combustible no fósil -->
+    @if (form.get('contieneCombustibleNoFosil')?.value) {
+    <div class="col-md-6 mb-3">
+      <label class="form-label"> {{ '::PorcentajeCombustibleNoFosil' | abpLocalization }} </label>
+
+      <input
+        type="number"
+        class="form-control"
+        min="0"
+        max="100"
+        step="0.001"
+        formControlName="porcentajeCombustibleNoFosil"
+      />
+    </div>
+    } }
+
+    <!-- Activo -->
+    <!--
+    <div class="col-md-6 d-flex align-items-end">
+      <div class="form-check mb-3">
+        <input
+          id="activo"
+          class="form-check-input"
+          type="checkbox"
+          formControlName="activo"
+        />
+
+        <label class="form-check-label" for="activo">
+          {{ '::Active' | abpLocalization }}
+        </label>
+      </div>
+    </div>
+    -->
+  </div>
+</form>

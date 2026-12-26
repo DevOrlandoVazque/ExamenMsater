@@ -1,0 +1,55 @@
+<h3 class="mb-3">Carrito de compras</h3>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-light">
+    <tr>
+      <th>Artículo</th>
+      <th>Tienda</th>
+      <th>Precio unitario</th>
+      <th>Cantidad</th>
+      <th>Subtotal</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (item of carrito.items(); track $index) {
+      <tr>
+        <td>{{ item.descripcion }}</td>
+        <td>{{ item.sucursal }}</td>
+        <td>{{ item.precio | currency: 'MXN' }}</td>
+        <td>{{ item.cantidad }}</td>
+
+        <td>
+          {{ item.precio * item.cantidad | currency: 'MXN' }}
+        </td>
+
+        <td>
+          <button
+            class="btn btn-danger btn-sm"
+            [disabled]="comprando()"
+            (click)="carrito.eliminar($index)"
+          >
+            Quitar
+          </button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6" class="text-center">El carrito está vacío.</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<div class="text-end">
+  <h4>Total: {{ carrito.total() | currency: 'MXN' }}</h4>
+
+  <button
+    class="btn btn-success"
+    [disabled]="carrito.items().length === 0 || comprando()"
+    (click)="comprar()"
+  >
+    Confirmar compra
+  </button>
+</div>

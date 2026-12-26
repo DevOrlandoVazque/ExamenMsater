@@ -1,0 +1,31 @@
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/inicio"> ExamenMaster </a>
+
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <a class="text-white text-decoration-none" routerLink="/inicio/catalogo"> Catálogo </a>
+
+      @if (auth.rol === 'Admin') {
+        <a class="text-white text-decoration-none" routerLink="/inicio/tiendas"> Tiendas </a>
+
+        <a class="text-white text-decoration-none" routerLink="/inicio/articulos"> Artículos </a>
+
+        <a class="text-white text-decoration-none" routerLink="/inicio/clientes"> Clientes </a>
+      }
+
+      <a class="text-white text-decoration-none" routerLink="/inicio/mis-compras"> Mis compras </a>
+
+      <a class="text-white text-decoration-none" routerLink="/inicio/carrito">
+        Carrito ({{ carrito.cantidad() }})
+      </a>
+
+      <span class="text-white">{{ nombre }}</span>
+
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet />
+</div>

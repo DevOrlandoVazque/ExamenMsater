@@ -1,0 +1,76 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4">Registro de cliente</h3>
+
+          @if (error()) {
+            <div class="alert alert-danger">
+              {{ error() }}
+            </div>
+          }
+
+          <form #form="ngForm" (ngSubmit)="registrar()">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input class="form-control" name="nombre" [(ngModel)]="cliente.nombre" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Apellidos</label>
+              <input
+                class="form-control"
+                name="apellidos"
+                [(ngModel)]="cliente.apellidos"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Dirección</label>
+              <input
+                class="form-control"
+                name="direccion"
+                [(ngModel)]="cliente.direccion"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Correo electrónico</label>
+              <input
+                type="email"
+                class="form-control"
+                name="correoElectronico"
+                [(ngModel)]="cliente.correoElectronico"
+                required
+                email
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input
+                type="password"
+                class="form-control"
+                name="password"
+                [(ngModel)]="cliente.password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+              Registrarme
+            </button>
+
+            <div class="text-center mt-3">
+              <a routerLink="/login">Volver al inicio de sesión</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

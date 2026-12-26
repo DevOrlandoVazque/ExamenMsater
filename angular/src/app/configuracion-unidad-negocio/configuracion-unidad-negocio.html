@@ -1,0 +1,90 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="card-title">{{ razonSocial || 'Sistema' }}</h5>
+      </div>
+
+      <div class="col-md-6 text-end">
+        <button class="btn btn-outline-primary me-2" type="button">
+          <i class="fas fa-gear me-1"></i>
+          {{ '::ExtraFields' | abpLocalization }}
+        </button>
+
+        <button class="btn btn-primary" type="button">
+          <i class="fas fa-pen me-1"></i>
+          {{ '::EditCompany' | abpLocalization }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md">
+        <strong>{{ '::RfcContribuyente' | abpLocalization }}</strong>
+        <div>{{ rfcContribuyente || 'Sistema' }}</div>
+      </div>
+
+      <div class="col-md">
+        <strong>{{ '::RfcRepresentanteLegal' | abpLocalization }}</strong>
+        <div>{{ rfcRepresentanteLegal || 'Sistema' }}</div>
+      </div>
+
+      <div class="col-md">
+        <strong>{{ '::RfcProveedor' | abpLocalization }}</strong>
+        <div>{{ rfcProveedor || 'Sistema' }}</div>
+      </div>
+      <div class="col-md">
+        <strong>{{ '::TipoCaracter' | abpLocalization }}</strong>
+        <div>{{ ('::Enum:TipoCaracterEnum.' + tipoCaracter) | abpLocalization }}</div>
+      </div>
+      <div class="col-md">
+        <strong>{{ '::ClaveInstalacion' | abpLocalization }}</strong>
+        <div>{{ claveInstalacion }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" class="nav nav-tabs mt-4">
+  <li [ngbNavItem]="1">
+    <button ngbNavLink>{{ '::Permisos' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-permisos></app-permisos>
+    </ng-template>
+  </li>
+
+  <li [ngbNavItem]="2">
+    <button ngbNavLink>{{ '::Productos' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-productos></app-productos>
+    </ng-template>
+  </li>
+
+  <li [ngbNavItem]="3">
+    <button ngbNavLink>{{ '::Ductos' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-ductos></app-ductos>
+    </ng-template>
+  </li>
+  <li [ngbNavItem]="4">
+    <button ngbNavLink>{{ '::Tanques' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-tanques></app-tanques>
+    </ng-template>
+  </li>
+  <li [ngbNavItem]="5">
+    <button ngbNavLink>{{ '::Geolocalizaciones' | abpLocalization }}</button>
+
+    <ng-template ngbNavContent>
+      <app-geolocalizaciones></app-geolocalizaciones>
+    </ng-template>
+  </li>
+</ul>
+
+<div [ngbNavOutlet]="nav" class="border border-top-0 p-3"></div>

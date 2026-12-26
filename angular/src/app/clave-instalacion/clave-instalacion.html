@@ -1,0 +1,138 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row">
+      <div class="col col-md-6">
+        <h5 class="card-title">{{ '::Menu:ClaveInstalacion' | abpLocalization }}</h5>
+      </div>
+
+      <div class="text-end col col-md-6">
+        <div class="text-lg-end pt-2">
+          <button
+            *abpPermission="'VoluPoint.CatalogosAutoridad.ClaveInstalacion.Create'"
+            id="create"
+            class="btn btn-primary"
+            type="button"
+            (click)="createClaveInstalacion()"
+          >
+            <i class="fa fa-plus me-1"></i>
+            <span>{{ '::NewClaveInstalacion' | abpLocalization }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <ngx-datatable
+      [rows]="claveInstalacion.items"
+      [count]="claveInstalacion.totalCount"
+      [columnMode]="'flex'"
+      [list]="list"
+      default
+    >
+      <ngx-datatable-column
+        [name]="'::Actions' | abpLocalization"
+        [sortable]="false"
+        [flexGrow]="1"
+        [maxWidth]="180"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>
+              {{ '::Actions' | abpLocalization }}
+            </button>
+
+            <div ngbDropdownMenu>
+              <button
+                *abpPermission="'VoluPoint.CatalogosAutoridad.ClaveInstalacion.Edit'"
+                ngbDropdownItem
+                (click)="editClaveInstalacion(row.id)"
+              >
+                {{ '::Edit' | abpLocalization }}
+              </button>
+
+              <button
+                *abpPermission="'VoluPoint.CatalogosAutoridad.ClaveInstalacion.Delete'"
+                ngbDropdownItem
+                (click)="delete(row.id)"
+              >
+                {{ '::Delete' | abpLocalization }}
+              </button>
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Prefijo' | abpLocalization" prop="prefijo" [flexGrow]="1">
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        [name]="'::Descripcion' | abpLocalization"
+        prop="descripcion"
+        [flexGrow]="3"
+      >
+      </ngx-datatable-column>
+
+      <ngx-datatable-column
+        [name]="'::TipoClave' | abpLocalization"
+        prop="tipoClave"
+        [flexGrow]="2"
+      >
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ '::Enum:TipoClaveInstalacionEnum.' + row.tipoClave | abpLocalization }}
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</div>
+
+<abp-modal [(visible)]="isModalOpen">
+  <ng-template #abpHeader>
+    <h3>
+      {{ (selectedClaveInstalacion.id ? '::Edit' : '::NewClaveInstalacion') | abpLocalization }}
+    </h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="mt-2">
+        <label for="prefijo"> {{ '::Prefijo' | abpLocalization }} </label>
+        <span> *</span>
+
+        <input id="prefijo" type="text" class="form-control" formControlName="prefijo" autofocus />
+      </div>
+
+      <div class="mt-2">
+        <label for="descripcion"> {{ '::Descripcion' | abpLocalization }} </label>
+        <span> *</span>
+
+        <input id="descripcion" type="text" class="form-control" formControlName="descripcion" />
+      </div>
+
+      <div class="mt-2">
+        <label for="tipoClave"> {{ '::TipoClave' | abpLocalization }} </label>
+        <span> *</span>
+
+        <select id="tipoClave" class="form-select" formControlName="tipoClave">
+          @for (option of tipoClaveOptions; track option.value) {
+          <option [ngValue]="option.value">
+            {{ '::Enum:TipoClaveInstalacionEnum.' + option.value | abpLocalization }}
+          </option>
+          }
+        </select>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Close' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" (click)="save()" [disabled]="form.invalid">
+      <i class="fa fa-check me-1"></i>
+      {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

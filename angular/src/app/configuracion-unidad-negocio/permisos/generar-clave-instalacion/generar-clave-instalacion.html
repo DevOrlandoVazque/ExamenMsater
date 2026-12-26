@@ -1,0 +1,75 @@
+<abp-modal [(visible)]="visible" [busy]="false" [options]="modalOptions">
+  <ng-template #abpHeader>
+    <h3>{{ '::GenerarClaveInstalacionAutoridad' | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form">
+      <div class="row">
+        <!-- Tipo de clave -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label"> {{ '::TipoClave' | abpLocalization }} </label>
+
+          <select class="form-select" formControlName="tipoClave">
+            @for (item of tipoClaveOptions; track item.value) {
+            <option [ngValue]="item.value">
+              {{ '::Enum:TipoClaveInstalacionEnum.' + item.value | abpLocalization }}
+            </option>
+            }
+          </select>
+        </div>
+
+        <!-- Número -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label"> {{ '::NumeroInstalacion' | abpLocalization }} </label>
+
+          <input class="form-control" maxlength="4" formControlName="numeroInstalacion" />
+        </div>
+
+        <!-- Solo Áreas Contractuales -->
+        <!-- Solo Áreas Contractuales -->
+        @if (esAreaContractual) {
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label"> {{ '::ClaveUbicacion' | abpLocalization }} </label>
+
+          <select class="form-select" formControlName="claveUbicacion">
+            <option [ngValue]="null">{{ '::Seleccione' | abpLocalization }}</option>
+
+            @for (item of clavesUbicacion; track item.id) {
+            <option [ngValue]="item.id">{{ item.displayName }}</option>
+            }
+          </select>
+        </div>
+
+        }
+
+        <!-- Clave instalación -->
+        <div class="col-md-6 mb-3">
+          <label class="form-label">
+            @if (esClaveUbicacion) { {{ '::ClaveUbicacion' | abpLocalization }} } @else { {{
+            '::ClaveInstalacion' | abpLocalization }} }
+          </label>
+
+          <select class="form-select" formControlName="claveInstalacion">
+            <option [ngValue]="null">{{ '::Seleccione' | abpLocalization }}</option>
+
+            @for (item of clavesInstalacion; track item.id) {
+            <option [ngValue]="item.id">{{ item.displayName }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button class="btn btn-secondary" type="button" (click)="cancelar()">
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+
+    <button class="btn btn-primary" type="button" (click)="generar()">
+      {{ '::Generar' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

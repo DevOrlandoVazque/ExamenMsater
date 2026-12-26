@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../ExamenMaster.Bussiness/ExamenMaster.Bussiness.csproj" Id="6f89f102-8574-4140-a19c-e3a22efdcf86" />
+  <Project Path="../ExamenMaster.Data/ExamenMaster.Data.csproj" Id="8fcb2f27-2a3e-4007-84f1-48a97fc1c259" />
+  <Project Path="../ExamenMaster.Entitys/ExamenMaster.Entitys.csproj" Id="59db8812-aa67-4d13-9e3e-22e94d7a7a9c" />
+  <Project Path="ExamenMaster.Front.csproj" />
+</Solution>
